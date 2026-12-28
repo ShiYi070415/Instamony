@@ -53,12 +53,12 @@ export struct SponsorPage {
       if (uris.length === 0) {
         return;
       }
-      const file: fileIo.File = fileIo.openSync(uris[0],
+      const file: fileIo.File = await fileIo.open(uris[0],
         fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
       try {
-        fileIo.writeSync(file.fd, data.buffer as ArrayBuffer);
+        await fileIo.write(file.fd, data.buffer as ArrayBuffer);
       } finally {
-        fileIo.closeSync(file);
+        await fileIo.close(file);
       }
       promptAction.showToast({ message: '收款码已保存', duration: 1800 });
     } catch (error) {
